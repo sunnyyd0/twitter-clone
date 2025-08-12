@@ -6,12 +6,18 @@ import userRoutes from "./routes/user.routes.js";
 import postRoutes from "./routes/post.route.js";
 import notificationRoutes from "./routes/notification.routes.js";
 import connectMongoDB from "./db/connectMongoDB.js";
+import { v2 as cloudinary } from "cloudinary";
 
 dotenv.config();
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+});
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-app.use(express.json({})); // to parse req.body
+app.use(express.json({ limit: "5mb" })); // to parse req.body
 // limit shouldn't be too high to prevent DOS
 app.use(express.urlencoded({ extended: true })); // to parse form data(urlencoded)
 
